@@ -77,7 +77,9 @@ fun StopwatchScreen() {
                 fontSize = 64.sp,
                 lineHeight = 70.sp,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth(),
+                maxLines = 1,
+                softWrap = false,
+                modifier = Modifier.fillMaxWidth().narrowToFit(),
             )
             if (w.laps.isNotEmpty()) {
                 TextMMD(
