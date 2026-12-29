@@ -3,14 +3,11 @@ package com.wanderwildwood.tokei.ui
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.ui.text.input.KeyboardCapitalization
-import com.mudita.mmd.components.text_field.TextFieldMMD
-import com.wanderwildwood.tokei.data.Groups
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -19,54 +16,60 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
-import androidx.compose.foundation.gestures.awaitEachGesture
-import androidx.compose.foundation.gestures.awaitFirstDown
-import androidx.compose.ui.input.pointer.PointerEventPass
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.state.ToggleableState
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.mudita.mmd.components.buttons.ButtonMMD
 import com.mudita.mmd.components.switcher.SwitchMMD
 import com.mudita.mmd.components.text.TextMMD
+import com.mudita.mmd.components.text_field.TextFieldMMD
 import com.wanderwildwood.tokei.R
 import com.wanderwildwood.tokei.Times
 import com.wanderwildwood.tokei.alarm.Engine
 import com.wanderwildwood.tokei.alarm.Notifier
 import com.wanderwildwood.tokei.data.Alarm
+import com.wanderwildwood.tokei.data.Groups
 import com.wanderwildwood.tokei.data.Plan
 import com.wanderwildwood.tokei.data.Store
-import kotlinx.coroutines.delay
 import java.time.ZoneId
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.text.TextRange
-import androidx.compose.ui.text.input.TextFieldValue
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.platform.LocalSoftwareKeyboardController
-import androidx.compose.runtime.withFrameNanos
+import kotlinx.coroutines.delay
 
 /**
  * The alarms, as the stock Alarm app lists them: the time large, its days and name under it, and
@@ -185,7 +188,7 @@ private fun GroupHeading(name: String, group: List<Alarm>, zone: ZoneId, onMenu:
                 modifier = Modifier.weight(1f).padding(start = 10.dp),
             )
             Spacer(Modifier.width(12.dp))
-            SwitchMMD(checked = Groups.isOn(group), onCheckedChange = { on ->
+            SwitchMMD(checked = Groups.isOn(group), modifier = Modifier.semantics { contentDescription = name; toggleableState = ToggleableState(Groups.isOn(group)) }, onCheckedChange = { on ->
                 Engine.setEnabled(context, Groups.toSwitch(group, on), on)
                 if (on) {
                     val store = Store.get(context)
@@ -296,7 +299,7 @@ private fun AlarmRow(a: Alarm, zone: ZoneId, onClick: () -> Unit) {
             }
         }
         Spacer(Modifier.width(12.dp))
-        SwitchMMD(checked = a.isOn, onCheckedChange = { on ->
+        SwitchMMD(checked = a.isOn, modifier = Modifier.semantics { contentDescription = listOf(time, ampm, a.label).filter { it.isNotBlank() }.joinToString(" "); toggleableState = ToggleableState(a.isOn) }, onCheckedChange = { on ->
             Engine.setEnabled(context, a.id, on)
             if (on) {
                 Store.get(context).alarm(a.id)?.let { saved ->
