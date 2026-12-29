@@ -22,13 +22,14 @@ class NightActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // The volume buttons set the sound this app plays, also while nothing is playing.
+        volumeControlStream = android.media.AudioManager.STREAM_MUSIC
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         // Only the time: the status bar would sit along the long edge with its own clock in it.
         window.insetsController?.hide(WindowInsets.Type.statusBars())
         val settings = Settings(this)
         light(NightLight.of(settings.nightLight))
         setContent {
-            com.wanderwildwood.tokei.noise.NoiseVolumeKeys(this)
             ThemeMMD(colorScheme = monochrome, typography = houseTypography) {
                 NightClock(settings = settings, onLight = ::light)
             }

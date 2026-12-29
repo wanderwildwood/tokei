@@ -25,10 +25,11 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // The volume buttons set the sound this app plays, also while nothing is playing.
+        volumeControlStream = android.media.AudioManager.STREAM_MUSIC
         Notifier.channels(this)
         if (savedInstanceState == null) opening.value = openingIn(intent)
         setContent {
-            com.wanderwildwood.tokei.noise.NoiseVolumeKeys(this)
             // A steady cursor: a blinking one repaints the e-ink panel twice a second for as long
             // as a field has focus.
             CompositionLocalProvider(LocalCursorBlinkEnabled provides false) {
