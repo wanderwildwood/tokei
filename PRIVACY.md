@@ -1,6 +1,6 @@
 # Time — Privacy Policy
 
-Version 0.2.29. Last reviewed 17 November 2026.
+Version 0.2.29. Last updated 29 December 2026.
 
 ## The short version
 
@@ -33,6 +33,12 @@ Similar laws elsewhere, such as the CCPA in California, give you the right to kn
 
 Since Time keeps what it stores only on your phone, you can exercise most of these rights yourself: delete an alarm, a timer or a city in the app, clear the app's data in Android's settings, or uninstall the app, which deletes all of it. For anything you cannot do yourself, write to the address above.
 <!-- /shared-about privacy section -->
+
+<!-- shared-about legal section -->
+## How long data is kept
+
+What the app keeps on this phone stays until you delete it, clear the app's data in Android's settings or uninstall the app. Anything saved, shared or synced outside the app stays there until it is removed there.
+<!-- /shared-about legal section -->
 
 ## What the app stores, and where
 
