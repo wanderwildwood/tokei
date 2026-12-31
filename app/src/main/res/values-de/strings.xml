@@ -183,16 +183,19 @@
     <string name="noise_idle">Rauschen zum Einschlafen, beim Abspielen erzeugt.</string>
     <string name="noise_ends_at">Blendet aus und endet um %1$s</string>
     <string name="noise_until_stopped">Läuft, bis du es stoppst</string>
+    <string name="noise_stops_after">Endet nach %1$s</string>
+    <string name="noise_how">So läuft es</string>
     <string name="noise_sound">Klang</string>
     <string name="noise_soft">Sanft</string>
     <string name="noise_deep">Tief</string>
     <string name="noise_fan">Ventilator</string>
     <string name="noise_length">Stoppen nach</string>
     <string name="noise_len_30">30 Minuten</string>
+    <string name="noise_len_30_short">30 Min.</string>
     <string name="noise_len_60">1 Stunde</string>
     <string name="noise_len_120">2 Stunden</string>
-    <string name="noise_len_stopped">Bis ich es stoppe</string>
-    <string name="noise_note">Es läuft mit der Medienlautstärke des Telefons weiter, auch bei ausgeschaltetem Bildschirm. Ist Zeit geöffnet, regeln die Lautstärketasten es. Ein klingelnder Wecker beendet es. „Bis ich es stoppe“ endet nach 12 Stunden von selbst.</string>
+    <string name="noise_len_stopped">Bis Stopp</string>
+    <string name="noise_note">Es läuft mit der Medienlautstärke des Telefons weiter, auch bei ausgeschaltetem Bildschirm. Ist Zeit geöffnet, regeln die Lautstärketasten es. Ein klingelnder Wecker beendet es. „Bis Stopp“ endet nach 12 Stunden von selbst.</string>
     <string name="channel_noise">Einschlafrauschen</string>
     <string name="noise_notif_title">%1$s-Rauschen</string>
     <string name="noise_notif_until">Endet um %1$s</string>
@@ -247,16 +250,15 @@
     <string name="settings_snooze_other">Andere…</string>
     <string name="settings_snooze_other_note">Von 1 Minute bis 2 Stunden.</string>
     <string name="settings_ring_for">Klingelt für</string>
-    <!-- %1$s is a length -->
-    <string name="settings_ring_for_value">%1$s, danach als verpasst vermerkt</string>
+    <string name="settings_ring_for_note">Danach wird er als verpasst vermerkt.</string>
     <string name="settings_rise">Leise beginnen und lauter werden</string>
     <string name="settings_rise_note">Über die erste Minute.</string>
     <string name="settings_fill">Ganzer Bildschirm bei benutztem Telefon</string>
-    <string name="settings_fill_note">Sonst ist ein Wecker oder Timer ein kleines Feld oben. Auf der Seite, die sich öffnet, „Über anderen Apps einblenden“ für Time einschalten.</string>
+    <string name="settings_fill_note">Braucht „Über anderen Apps einblenden“. Aus: ein kleines Feld oben.</string>
     <string name="settings_glance">Nächster Wecker auf dem Sperrbildschirm</string>
     <string name="settings_glance_note">Wird von Glance angezeigt, wenn es installiert ist.</string>
     <string name="settings_sky">Wetter, wenn ein Wecker klingelt</string>
-    <string name="settings_sky_note">Von Sky, wenn es installiert ist: die Temperatur, der Himmel und das Tageshoch und -tief.</string>
+    <string name="settings_sky_note">Von Sky, wenn installiert: Temperatur, Himmel, Hoch und Tief.</string>
 
     <!-- ============================================================ -->
     <!-- Notifications -->

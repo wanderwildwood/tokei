@@ -1,5 +1,8 @@
 package com.wanderwildwood.tokei.ui
 
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -127,7 +130,11 @@ private fun Main(
         },
     ) { padding ->
         Column(Modifier.padding(padding).fillMaxSize()) {
-            StoneTabs(listOf(R.string.tab_alarms, R.string.tab_timers, R.string.tab_stopwatch, R.string.tab_world, R.string.tab_noise).map { stringResource(it) }, tab, onTab)
+            // Five names fill the row at the phone's normal text size; larger, they broke mid-word.
+            val density = LocalDensity.current
+            CompositionLocalProvider(LocalDensity provides Density(density.density, density.fontScale.coerceAtMost(1f))) {
+                StoneTabs(listOf(R.string.tab_alarms, R.string.tab_timers, R.string.tab_stopwatch, R.string.tab_world, R.string.tab_noise).map { stringResource(it) }, tab, onTab)
+            }
             Box(Modifier.weight(1f)) {
                 when (tab) {
                     0 -> AlarmsScreen(onEdit = onAlarm)

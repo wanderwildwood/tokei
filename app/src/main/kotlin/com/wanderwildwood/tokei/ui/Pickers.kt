@@ -30,18 +30,32 @@ fun DialogButtons(onCancel: () -> Unit, onOk: () -> Unit, okLabel: String = stri
     }
 }
 
-/** A short list to choose one from, as Medicine's settings do. */
+/** A short list to choose one from, as Medicine's settings do, with [note] under its name if it needs one. */
 @Composable
-fun <T> OptionsDialog(title: String, options: List<Pair<T, String>>, chosen: T, onPick: (T) -> Unit, onDismiss: () -> Unit) {
+fun <T> OptionsDialog(
+    title: String,
+    options: List<Pair<T, String>>,
+    chosen: T,
+    onPick: (T) -> Unit,
+    onDismiss: () -> Unit,
+    note: String? = null,
+) {
     EInkDialog(onDismiss = onDismiss) {
         TextMMD(text = title, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
+        if (note != null) TextMMD(text = note, style = helperStyle())
         Spacer(Modifier.height(8.dp))
-        for ((value, label) in options) {
-            ChoiceRow(label, value == chosen) {
-                onPick(value)
-                onDismiss()
-            }
-        }
+        // Paged, so the last choice is still reachable sideways with large text.
+        ShortOrPaged(
+            modifier = Modifier.weight(1f, fill = false),
+            rows = options.map { (value, label) ->
+                {
+                    ChoiceRow(label, value == chosen) {
+                        onPick(value)
+                        onDismiss()
+                    }
+                }
+            },
+        )
     }
 }
 

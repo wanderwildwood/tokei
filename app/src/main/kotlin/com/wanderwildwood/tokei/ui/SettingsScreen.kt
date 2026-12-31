@@ -81,10 +81,10 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit) {
             problems.forEachIndexed { i, p -> item(key = "problem:$i") { ProblemCard(p) } }
 
             item(key = "snooze") {
-                SettingRow(stringResource(R.string.settings_snooze), Times.minutes(context, snooze)) { pickSnooze = true }
+                OpenRow(stringResource(R.string.settings_snooze), Times.minutes(context, snooze)) { pickSnooze = true }
             }
             item(key = "ring") {
-                SettingRow(stringResource(R.string.settings_ring_for), stringResource(R.string.settings_ring_for_value, Times.minutes(context, ring))) { pickRing = true }
+                OpenRow(stringResource(R.string.settings_ring_for), Times.minutes(context, ring)) { pickRing = true }
             }
             item(key = "rise") {
                 SwitchRow(stringResource(R.string.settings_rise), rise, note = stringResource(R.string.settings_rise_note)) {
@@ -135,6 +135,7 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit) {
             title = stringResource(R.string.settings_ring_for),
             options = listOf(1, 5, 10, 15, 30).map { it to Times.minutes(context, it) },
             chosen = ring,
+            note = stringResource(R.string.settings_ring_for_note),
             onPick = {
                 s.ringMinutes = it
                 v++
