@@ -1,6 +1,6 @@
 # Time — Privacy Policy
 
-Version 0.2.29. Last updated 29 December 2026.
+Version 0.2.38. Last updated 31 December 2026.
 
 ## The short version
 
@@ -53,6 +53,7 @@ The app is left out of Android's backups (`allowBackup="false"`), and uninstalli
 - `SCHEDULE_EXACT_ALARM`: to ring at the minute an alarm is set for.
 - `RECEIVE_BOOT_COMPLETED`: Android forgets alarms at a restart; this is how they are set again. The app also listens for the time, time zone and language changing, and for its own update, to set them again.
 - `USE_FULL_SCREEN_INTENT`: to show the ringing screen over the lock screen.
+- `SYSTEM_ALERT_WINDOW` (“Display over other apps”): off until you allow it from the switch in Settings. It lets a ringing alarm or timer fill the screen while you are using the phone. The app shows only its own ringing screen with it, and reads nothing from other apps.
 - `FOREGROUND_SERVICE`: for the service that plays the sound until the alarm is answered.
 - `VIBRATE`: for alarms set to vibrate.
 - `WAKE_LOCK`: to keep the phone awake while it rings.

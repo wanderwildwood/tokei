@@ -75,7 +75,12 @@ time zone changes: 06:30 stays 06:30 local time after a flight. On the night the
 forward a time that does not exist rings when the clock comes back; on the night they go back,
 a time that happens twice rings once.
 
-During a call an alarm rings quietly and vibrates, and the ringing screen still comes up.
+While you are using the phone, Android shows a ringing alarm or timer as a small box at the top.
+To have it fill the screen then too, switch on **Full screen while you use the phone** in Settings
+and allow Time on the page that opens.
+
+During a call an alarm rings quietly and vibrates. On a phone in use it stays a box at the top, so
+the call's own buttons are never covered.
 
 ## Using it in place of the stock clock
 

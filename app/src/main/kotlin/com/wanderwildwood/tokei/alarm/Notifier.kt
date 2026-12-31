@@ -43,6 +43,9 @@ object Notifier {
     /** Silent, for the moment the service must show something before it finds nothing to ring. */
     private const val QUIET = "quiet"
 
+    /** For a ring whose own screen is up over an app in use: the line in the shade, and no box on top. */
+    const val RINGING_UNDER = "ringing_under"
+
     // A channel's settings are frozen once it exists, the light among them, so the one made
     // before the light was asked for moves to a new id (LightChannel). Not the ringing one:
     // an alarm that is ringing has the screen on.
@@ -103,6 +106,14 @@ object Notifier {
             },
         )
         nm.createNotificationChannel(
+            NotificationChannel(RINGING_UNDER, context.getString(R.string.channel_ringing_under), NotificationManager.IMPORTANCE_LOW).apply {
+                description = context.getString(R.string.channel_ringing_under_about)
+                setSound(null, null)
+                enableVibration(false)
+                lockscreenVisibility = Notification.VISIBILITY_PUBLIC
+            },
+        )
+        nm.createNotificationChannel(
             NotificationChannel(QUIET, context.getString(R.string.channel_quiet), NotificationManager.IMPORTANCE_MIN).apply {
                 setSound(null, null)
                 enableVibration(false)
@@ -144,8 +155,9 @@ object Notifier {
             .setOnlyAlertOnce(true)
             .setShowWhen(false)
             .setContentIntent(screen(context))
-            .setFullScreenIntent(screen(context), true)
             .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
+        // Under the ringing screen there is nothing left to bring up.
+        if (channel != RINGING_UNDER) b.setFullScreenIntent(screen(context), true)
         if (r.timer) {
             b.addAction(0, context.getString(R.string.ring_add_minute), action(context, ActionReceiver.TIMER_ADD, r.id))
             b.addAction(0, context.getString(R.string.ring_stop), action(context, ActionReceiver.TIMER_STOP, r.id))

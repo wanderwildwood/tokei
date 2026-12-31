@@ -107,6 +107,18 @@ class RingService : Service() {
     private val stopAfter = Runnable { Engine.unanswered(this) }
     private var riseStart = 0L
 
+    /** The ringing screen was to fill the screen and did not come up: the box at the top after all. */
+    private val boxAfterAll = Runnable {
+        val top = Settings(this).ringing.lastOrNull()
+        if (top != null && !RingActivity.seen) {
+            startForeground(
+                Notifier.RINGING_ID,
+                Notifier.build(this, top) { it.setOnlyAlertOnce(false) },
+                ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK,
+            )
+        }
+    }
+
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -122,7 +134,11 @@ class RingService : Service() {
             stopSelf()
             return START_NOT_STICKY
         }
-        startForeground(Notifier.RINGING_ID, Notifier.build(this, top), ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK)
+        val fills = RingActivity.fillsWhileInUse(this)
+        val channel = if (fills) Notifier.RINGING_UNDER else Notifier.RINGING
+        startForeground(Notifier.RINGING_ID, Notifier.build(this, top, channel), ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK)
+        handler.removeCallbacks(boxAfterAll)
+        if (fills) handler.postDelayed(boxAfterAll, 2_000L)
         running = true
 
         if (wake == null) {

@@ -251,6 +251,8 @@
     <string name="settings_ring_for_value">%1$s, danach als verpasst vermerkt</string>
     <string name="settings_rise">Leise beginnen und lauter werden</string>
     <string name="settings_rise_note">Über die erste Minute.</string>
+    <string name="settings_fill">Ganzer Bildschirm bei benutztem Telefon</string>
+    <string name="settings_fill_note">Sonst ist ein Wecker oder Timer ein kleines Feld oben. Auf der Seite, die sich öffnet, „Über anderen Apps einblenden“ für Time einschalten.</string>
     <string name="settings_glance">Nächster Wecker auf dem Sperrbildschirm</string>
     <string name="settings_glance_note">Wird von Glance angezeigt, wenn es installiert ist.</string>
     <string name="settings_sky">Wetter, wenn ein Wecker klingelt</string>
@@ -262,6 +264,8 @@
     <string name="channel_ringing">Klingeln</string>
     <string name="channel_ringing_about">Ein Wecker oder Timer klingelt gerade. Der Ton ist der eigene der App, in der Lautstärke für Wecker.</string>
     <string name="channel_missed">Verpasst</string>
+    <string name="channel_ringing_under">Klingeln, auf dem ganzen Bildschirm</string>
+    <string name="channel_ringing_under_about">Die Zeile in den Benachrichtigungen, während der Klingelbildschirm über der benutzten App steht. Lautlos: der Ton ist der eigene der App.</string>
     <string name="channel_ringing_sound">Klingeln, wenn die App es nicht kann</string>
     <string name="channel_ringing_sound_about">Nur, wenn das Telefon die App nicht selbst klingeln lässt, etwa wenn genaue Wecker nicht erlaubt sind. Der Weckton des Telefons, immer wieder, bis jemand reagiert oder die Klingelzeit um ist.</string>
     <string name="channel_ringing_sound_still">Klingeln ohne Vibration, wenn die App es nicht kann</string>

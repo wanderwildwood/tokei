@@ -1,5 +1,9 @@
 package com.wanderwildwood.tokei.ui
 
+import android.provider.Settings as AndroidSettings
+import android.net.Uri
+import android.content.Intent
+import android.content.Context
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
@@ -58,6 +62,8 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit) {
     // A row for another app shows only while that app is here, or while it is still switched on,
     // so it can be switched off. Looked at again on every return to this screen.
     val glanceHere = remember(check) { installed(context, GlanceProvider.READER) }
+    val fill = remember(check, v) { AndroidSettings.canDrawOverlays(context) }
+    val canAskToFill = remember { fillPage(context).resolveActivity(context.packageManager) != null }
     val skyHere = remember(check) { installed(context, SKY_PACKAGE) }
 
     Scaffold(
@@ -83,6 +89,13 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit) {
             item(key = "rise") {
                 SwitchRow(stringResource(R.string.settings_rise), rise, note = stringResource(R.string.settings_rise_note)) {
                     s.rise = it
+                    v++
+                }
+            }
+            if (canAskToFill) item(key = "fill") {
+                SwitchRow(stringResource(R.string.settings_fill), fill, note = stringResource(R.string.settings_fill_note)) {
+                    // The switch is Android's own: it opens the page where it is turned on or off.
+                    runCatching { context.startActivity(fillPage(context)) }
                     v++
                 }
             }
@@ -182,3 +195,7 @@ private fun SnoozeDialog(chosen: Int, onPick: (Int) -> Unit, onDismiss: () -> Un
         }
     }
 }
+
+/** Android's page for "Display over other apps", which lets the ringing screen up over an app in use. */
+private fun fillPage(context: Context) =
+    Intent(AndroidSettings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + context.packageName))

@@ -5,9 +5,13 @@ import com.wanderwildwood.tokei.ui.helperStyle
 import com.wanderwildwood.tokei.ui.houseTypography
 import com.wanderwildwood.tokei.ui.smallBodyStyle
 import android.content.Context
+import android.app.KeyguardManager
 import android.content.Intent
+import android.media.AudioManager
 import android.net.Uri
 import android.os.Bundle
+import android.os.PowerManager
+import android.provider.Settings as AndroidSettings
 import android.util.Log
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
@@ -83,16 +87,42 @@ class RingActivity : ComponentActivity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        seen = true
+    }
+
     companion object {
+        /** Whether this screen has come up since [show] last asked for it. */
+        @Volatile
+        var seen = false
+            private set
+
+        /**
+         * Whether [show] will bring this screen up over an app in use, so the notification need
+         * not come down as a box on top of it. It takes the permission behind the switch in
+         * Settings. Not in a call: the box leaves the call's own buttons in reach.
+         */
+        fun fillsWhileInUse(context: Context): Boolean =
+            AndroidSettings.canDrawOverlays(context) &&
+                context.getSystemService(PowerManager::class.java).isInteractive &&
+                !context.getSystemService(KeyguardManager::class.java).isKeyguardLocked &&
+                !inCall(context)
+
+        private fun inCall(context: Context): Boolean =
+            context.getSystemService(AudioManager::class.java).mode != AudioManager.MODE_NORMAL
+
         fun intent(context: Context): Intent = Intent(context, RingActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_USER_ACTION)
 
         /**
          * Brings the screen up straight away. With the phone locked or asleep the notification's
-         * full-screen intent does it anyway; this is for a phone in use, where Android would
-         * otherwise show only a notification at the top.
+         * full-screen intent does it anyway; this is for a phone in use, where Android shows only a
+         * notification at the top unless the switch in Settings is on.
          */
         fun show(context: Context) {
+            seen = false
+            if (inCall(context)) return
             try {
                 context.startActivity(intent(context))
             } catch (e: Exception) {

@@ -255,6 +255,8 @@
     <string name="settings_ring_for_value">%1$s, then listed as missed</string>
     <string name="settings_rise">Start quiet and get louder</string>
     <string name="settings_rise_note">Over the first minute.</string>
+    <string name="settings_fill">Full screen while you use the phone</string>
+    <string name="settings_fill_note">Otherwise an alarm or a timer is a small box at the top. Turn on “Display over other apps” for Time on the page that opens.</string>
     <string name="settings_glance">Next alarm on the lock screen</string>
     <string name="settings_glance_note">Shown by Glance, if it is installed.</string>
     <string name="settings_sky">Weather when an alarm rings</string>
@@ -266,6 +268,8 @@
     <string name="channel_ringing">Ringing</string>
     <string name="channel_ringing_about">An alarm or a timer ringing now. The sound is the app\'s own, on the alarm volume.</string>
     <string name="channel_missed">Missed</string>
+    <string name="channel_ringing_under">Ringing, on the full screen</string>
+    <string name="channel_ringing_under_about">The line in the notifications while the ringing screen is up over the app you were using. Silent: the sound is the app\'s own.</string>
     <string name="channel_ringing_sound">Ringing, when the app cannot</string>
     <string name="channel_ringing_sound_about">Used only when the phone will not let the app ring by itself, as when exact alarms are not allowed. The phone\'s alarm sound, over and over, until it is answered or the ringing time is up.</string>
     <string name="channel_ringing_sound_still">Ringing without vibration, when the app cannot</string>
