@@ -45,7 +45,8 @@ Android 12 device.
   for 30 minutes, an hour, two hours, or until you stop it. It fades out at the end, plays at the
   media volume (the volume keys change it while Time is open) and keeps going with the screen off.
 - **A night clock.** The moon in the top bar turns the screen sideways and shows the day and the
-  time as large as it fits, for a bedside table. Three words along the foot are its
+  time as large as it fits, for a bedside table. It turns to
+  whichever side the phone stands on, so the cable can come out either way. Three words along the foot are its
   buttons: Backlight steps through as the phone has it, low and off; Black or White names the
   page and a press turns it to the other; Noise turns the sleep noise on and off. The screen stays on while it is open and is drawn again once a minute.
 - **Never misses an alarm without saying so.** If an alarm or a timer could not ring — the app

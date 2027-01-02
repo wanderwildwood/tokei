@@ -44,6 +44,6 @@ Without a signing key of your own in `signing/`, the APK comes out unsigned.
 
 ## Credits and license
 
-Began as a fork of [Fossify Clock](https://github.com/FossifyOrg/Clock) (GPL-3.0), which gave the alarm and timer models and more. The part that sets and rings alarms is from [Medicine](https://github.com/wanderwildwood/fukuyaku). Screens with Mudita's [MMD](https://github.com/mudita/MMD), icons from Material Symbols (Apache 2.0).
+Began as a fork of [Fossify Clock](https://github.com/FossifyOrg/Clock) (GPL-3.0), which gave the alarm and timer models and more. How the night clock tells which side is up on the Kompakt comes from [CompactClock](https://github.com/dvdaltizer/compactclock-for-kompakt) (MIT). The part that sets and rings alarms is from [Medicine](https://github.com/wanderwildwood/fukuyaku). Screens with Mudita's [MMD](https://github.com/mudita/MMD), icons from Material Symbols (Apache 2.0).
 
 [GPL-3.0-only](LICENSE). Questions and ideas: [Discord](https://discord.gg/UMW8yJg7dQ).

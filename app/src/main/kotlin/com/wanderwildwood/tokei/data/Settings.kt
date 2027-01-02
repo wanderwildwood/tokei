@@ -82,6 +82,11 @@ class Settings(context: Context) {
         get() = prefs.getInt("night_light", 0)
         set(v) = prefs.edit().putInt("night_light", v).apply()
 
+    /** Which way the night clock last stood: on its side with the left edge up, or the right. */
+    var nightLeftUp: Boolean
+        get() = prefs.getBoolean("night_left_up", false)
+        set(v) = prefs.edit().putBoolean("night_left_up", v).apply()
+
     /** The night clock's page as last left: white on black, or black on white. */
     var nightBlack: Boolean
         get() = prefs.getBoolean("night_black", true)
